@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Sinusitis Analyzer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- ================= SCREENING ================= -->
+      <div id="screeningSection" class="card">
+        <h2>🩺 Screening Awal Gejala</h2>
+
+        <label>1. Sudah berapa lama Anda mengalami gejala ini?</label>
+        <select id="durasi">
+          <option value="">-- Pilih --</option>
+          <option>1-3 hari</option>
+          <option>4-7 hari</option>
+          <option>Lebih dari 7 hari</option>
+        </select>
+
+        <label
+          >2. Apakah Anda merasakan nyeri atau tekanan di area wajah?</label
+        >
+        <select id="nyeri">
+          <option value="">-- Pilih --</option>
+          <option>Tidak</option>
+          <option>Kadang-kadang</option>
+          <option>Sering dan cukup parah</option>
+        </select>
+
+        <label>3. Seberapa parah hidung Anda tersumbat?</label>
+        <select id="tersumbat">
+          <option value="">-- Pilih --</option>
+          <option>Sedikit</option>
+          <option>Sedang</option>
+          <option>Sangat parah hingga sulit bernapas</option>
+        </select>
+
+        <button id="lanjutBtn" disabled onclick="goToUpload()">
+          Lanjut ke Upload Gambar
+        </button>
+      </div>
+
+      <!-- ================= UPLOAD ================= -->
+      <div id="uploadSection" class="card" style="display: none">
+        <h2>📷 Upload Sampel Ingus</h2>
+
+        <label>Warna ingus Anda?</label>
+        <select id="warnaUpload">
+          <option value="">-- Pilih --</option>
+          <option>Bening</option>
+          <option>Kuning</option>
+          <option>Hijau</option>
+          <option>Coklat</option>
+          <option>Oranye</option>
+          <option>Merah</option>
+        </select>
+
+        <input type="file" id="imageInput" accept="image/*" />
+        <div id="imagePreview"></div>
+
+        <button id="btn" onclick="analyze()">Scan Sekarang</button>
+      </div>
+
+      <!-- ================= RESULT (HALAMAN KHUSUS) ================= -->
+      <div id="resultSection" class="card" style="display: none">
+        <div id="finalResult"></div>
+
+        <button onclick="resetScan()">Scan Lagi</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
